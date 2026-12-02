@@ -1,11 +1,9 @@
 import { Phone, MapPin, Clock, MessageCircle, Facebook, Navigation, CalendarHeart, PawPrint } from 'lucide-react'
 import { useLang } from '../i18n/LanguageContext.jsx'
-import { useBooking } from '../booking/BookingContext.jsx'
 import { CLINIC, CONTACT_IMG } from '../data/site.js'
 
 export default function Contact() {
   const { t } = useLang()
-  const { openBooking } = useBooking()
 
   return (
     <section id="contact" className="section contact">
@@ -87,10 +85,10 @@ export default function Contact() {
                 <strong>{t('contact.bookCard')}</strong>
                 <p>{t('contact.bookCardSub')}</p>
               </div>
-              <button className="btn btn--accent btn--sm" onClick={() => openBooking()}>
+              <a className="btn btn--accent btn--sm" href="/book">
                 <CalendarHeart size={17} />
                 {t('nav.book')}
-              </button>
+              </a>
             </div>
           </div>
 

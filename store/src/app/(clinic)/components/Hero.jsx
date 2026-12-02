@@ -1,6 +1,5 @@
 import { Star, CalendarHeart, PhoneCall, PawPrint, ShieldCheck, Scissors, Stethoscope } from 'lucide-react'
 import { useLang } from '../i18n/LanguageContext.jsx'
-import { useBooking } from '../booking/BookingContext.jsx'
 import { CLINIC, HERO_IMG, HERO_IMG_SM } from '../data/site.js'
 
 function Stars({ value = 5, size = 16 }) {
@@ -15,7 +14,6 @@ function Stars({ value = 5, size = 16 }) {
 
 export default function Hero() {
   const { t } = useLang()
-  const { openBooking } = useBooking()
 
   const miniStats = [
     { icon: Stethoscope, label: t('hero.stat1'), value: t('hero.stat1v') },
@@ -51,10 +49,10 @@ export default function Hero() {
           </p>
 
           <div className="hero__cta reveal" data-delay="3">
-            <button className="btn btn--primary btn--lg" onClick={() => openBooking()}>
+            <a className="btn btn--primary btn--lg" href="/book">
               <CalendarHeart size={20} />
               {t('common.bookNow')}
-            </button>
+            </a>
             <a href="#contact" className="btn btn--ghost btn--lg">
               <PhoneCall size={18} />
               {t('common.contactUs')}

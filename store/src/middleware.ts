@@ -6,10 +6,12 @@ const LOCALE_COOKIE = "fps_locale"
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
 
-  // "/" is the clinic homepage (src/app/(clinic)/page.tsx) — never redirect it.
+  // "/" and "/book" are clinic routes (src/app/(clinic)/*) — never redirect
+  // them into the store's /en, /ar locale prefixes.
   // Skip static assets, api routes, and admin (admin UI is English-only).
   if (
     pathname === "/" ||
+    pathname === "/book" ||
     pathname.startsWith("/_next") ||
     pathname.startsWith("/api") ||
     pathname.startsWith("/admin") ||

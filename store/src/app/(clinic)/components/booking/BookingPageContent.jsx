@@ -1,8 +1,8 @@
 "use client"
 
-import { useState, useEffect, useRef, useMemo, useCallback } from "react"
+import { useState, useEffect, useMemo, useCallback } from "react"
+import { useSearchParams, useRouter } from "next/navigation"
 import {
-  X,
   ChevronLeft,
   ChevronRight,
   Check,
@@ -21,7 +21,6 @@ import {
   Stethoscope,
 } from "lucide-react"
 import { useLang } from "../../i18n/LanguageContext.jsx"
-import { useBooking } from "../../booking/BookingContext.jsx"
 import { CLINIC } from "../../data/site.js"
 import { isValidPhone, isValidEmail, todayISO, formatDate } from "../../booking/bookingData.js"
 
@@ -30,7 +29,6 @@ const STEP_KEYS = ["service", "pet", "owner", "schedule", "notes", "review"]
 const STEP_ICONS = [Sparkles, PawPrint, Home, CalendarDays, MessageCircle, Check]
 
 const emptyData = {
-  categoryId: null,
   serviceId: null,
   variantId: null,
   doctorId: null,
@@ -40,34 +38,33 @@ const emptyData = {
   notes: "",
 }
 
-export default function BookingModal() {
+export default function BookingPageContent() {
   const { t, lang, dir } = useLang()
-  const { isOpen, preselect, closeBooking } = useBooking()
+  const router = useRouter()
+  const searchParams = useSearchParams()
+  const preselect = searchParams.get("service")
 
   const [step, setStep] = useState(0)
-  const [data, setData] = useState(emptyData)
+  const [data, setData] = useState(() => (preselect ? { ...emptyData, serviceId: preselect } : emptyData))
   const [errors, setErrors] = useState({})
   const [success, setSuccess] = useState(null)
   const [categories, setCategories] = useState([])
   const [slots, setSlots] = useState([])
   const [loadingSlots, setLoadingSlots] = useState(false)
   const [submitting, setSubmitting] = useState(false)
-  const dialogRef = useRef(null)
 
   useEffect(() => {
-    if (isOpen && categories.length === 0) {
-      fetch("/api/clinic-services")
-        .then((r) => r.json())
-        .then((d) => setCategories(d.categories ?? []))
-    }
-  }, [isOpen, categories.length])
+    fetch("/api/clinic-services")
+      .then((r) => r.json())
+      .then((d) => setCategories(d.categories ?? []))
+  }, [])
 
   const allServices = useMemo(() => categories.flatMap((c) => c.services), [categories])
   const service = useMemo(() => allServices.find((s) => s.id === data.serviceId) ?? null, [allServices, data.serviceId])
   const variant = useMemo(() => service?.variants.find((v) => v.id === data.variantId) ?? null, [service, data.variantId])
 
   // Fills in the default variant/doctor once the services have loaded — covers
-  // the "Book this service" button on the homepage, which only sets serviceId.
+  // arriving from a "Book this service" link, which only sets ?service=.
   useEffect(() => {
     if (!service || data.variantId) return
     setData((d) => ({
@@ -76,34 +73,6 @@ export default function BookingModal() {
       doctorId: d.doctorId ?? service.doctors[0]?.doctor.id ?? null,
     }))
   }, [service, data.variantId])
-
-  useEffect(() => {
-    if (isOpen) {
-      setSuccess(null)
-      setErrors({})
-      if (preselect) {
-        setData({ ...emptyData, serviceId: preselect })
-        setStep(0)
-      } else {
-        setData(emptyData)
-        setStep(0)
-      }
-    }
-  }, [isOpen, preselect])
-
-  useEffect(() => {
-    if (!isOpen) return
-    document.body.style.overflow = "hidden"
-    const onKey = (e) => {
-      if (e.key === "Escape") closeBooking()
-    }
-    window.addEventListener("keydown", onKey)
-    dialogRef.current?.focus()
-    return () => {
-      document.body.style.overflow = ""
-      window.removeEventListener("keydown", onKey)
-    }
-  }, [isOpen, closeBooking])
 
   useEffect(() => {
     if (!data.doctorId || !data.schedule.date) {
@@ -148,7 +117,10 @@ export default function BookingModal() {
   const next = () => {
     const e = validate(step)
     setErrors(e)
-    if (Object.keys(e).length === 0) setStep((s) => Math.min(s + 1, STEP_KEYS.length - 1))
+    if (Object.keys(e).length === 0) {
+      setStep((s) => Math.min(s + 1, STEP_KEYS.length - 1))
+      window.scrollTo({ top: 0, behavior: "smooth" })
+    }
   }
   const back = () => {
     setErrors({})
@@ -204,21 +176,14 @@ export default function BookingModal() {
     }
   }
 
-  if (!isOpen) return null
-
   const Prev = dir === "rtl" ? ChevronRight : ChevronLeft
   const Next = dir === "rtl" ? ChevronLeft : ChevronRight
 
   return (
-    <div className="bk" role="dialog" aria-modal="true" aria-label={t("booking.title")}>
-      <button className="bk__scrim" aria-label={t("booking.close")} onClick={closeBooking} />
-      <div className="bk__panel" ref={dialogRef} tabIndex={-1}>
-        <button className="bk__close" onClick={closeBooking} aria-label={t("booking.close")}>
-          <X size={22} />
-        </button>
-
+    <section className="bk-page">
+      <div className="bk-page__panel">
         {success ? (
-          <SuccessView booking={success} service={service} variant={variant} onClose={closeBooking} lang={lang} t={t} />
+          <SuccessView booking={success} service={service} variant={variant} onClose={() => router.push("/")} lang={lang} t={t} />
         ) : (
           <>
             <header className="bk__header">
@@ -283,7 +248,7 @@ export default function BookingModal() {
           </>
         )}
       </div>
-    </div>
+    </section>
   )
 }
 

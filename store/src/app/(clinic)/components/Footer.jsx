@@ -1,6 +1,8 @@
+"use client"
+
+import { usePathname, useRouter } from 'next/navigation'
 import { Phone, MapPin, MessageCircle, Facebook, Navigation, Heart, PawPrint } from 'lucide-react'
 import { useLang } from '../i18n/LanguageContext.jsx'
-import { useBooking } from '../booking/BookingContext.jsx'
 import { CLINIC, LOGO_MARK } from '../data/site.js'
 
 const LINKS = [
@@ -14,12 +16,18 @@ const LINKS = [
 
 export default function Footer() {
   const { t } = useLang()
-  const { openBooking } = useBooking()
+  const router = useRouter()
+  const pathname = usePathname()
+  const isHome = pathname === '/'
   const year = new Date().getFullYear()
 
   const go = (id) => (e) => {
     e.preventDefault()
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+    if (isHome) {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+    } else {
+      router.push(id === 'home' ? '/' : `/#${id}`)
+    }
   }
 
   return (
@@ -35,9 +43,9 @@ export default function Footer() {
             </div>
           </div>
           <p className="footer__about">{t('footer.about')}</p>
-          <button className="btn btn--accent btn--sm" onClick={() => openBooking()}>
+          <a className="btn btn--accent btn--sm" href="/book">
             <PawPrint size={16} /> {t('nav.book')}
-          </button>
+          </a>
         </div>
 
         <div className="footer__col">
@@ -45,7 +53,7 @@ export default function Footer() {
           <ul>
             {LINKS.map((l) => (
               <li key={l.id}>
-                <a href={`#${l.id}`} onClick={go(l.id)}>
+                <a href={isHome ? `#${l.id}` : `/#${l.id}`} onClick={go(l.id)}>
                   {t(l.key)}
                 </a>
               </li>

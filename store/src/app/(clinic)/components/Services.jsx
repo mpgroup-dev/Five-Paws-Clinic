@@ -1,11 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Stethoscope, ArrowRight, PawPrint, Info } from 'lucide-react'
 import { useLang } from '../i18n/LanguageContext.jsx'
-import { useBooking } from '../booking/BookingContext.jsx'
 
 export default function Services() {
   const { t, dir, lang } = useLang()
-  const { openBooking } = useBooking()
   const Arrow = dir === 'rtl' ? ArrowRight : ArrowRight
   const [services, setServices] = useState([])
 
@@ -48,10 +46,10 @@ export default function Services() {
                 <h3 className="service-card__title">{name}</h3>
                 {priceLabel && <p className="service-card__price">{priceLabel}</p>}
                 {desc && <p className="service-card__desc">{desc}</p>}
-                <button className="service-card__link" onClick={() => openBooking(s.id)}>
+                <a className="service-card__link" href={`/book?service=${s.id}`}>
                   {t('services.book')}
                   <Arrow size={16} className="service-card__arrow" />
-                </button>
+                </a>
               </article>
             )
           })}

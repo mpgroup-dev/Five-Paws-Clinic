@@ -1,5 +1,5 @@
-import ClinicApp from "./ClinicApp"
+import HomeContent from "./HomeContent"
 
 export default function ClinicHomePage() {
-  return <ClinicApp />
+  return <HomeContent />
 }

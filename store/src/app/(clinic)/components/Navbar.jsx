@@ -1,7 +1,9 @@
+"use client"
+
 import { useEffect, useState } from 'react'
+import { usePathname, useRouter } from 'next/navigation'
 import { Menu, X, PawPrint, CalendarHeart, ShoppingBag } from 'lucide-react'
 import { useLang } from '../i18n/LanguageContext.jsx'
-import { useBooking } from '../booking/BookingContext.jsx'
 import { LOGO, STORE_URL } from '../data/site.js'
 
 const LINKS = [
@@ -15,7 +17,9 @@ const LINKS = [
 
 export default function Navbar() {
   const { t } = useLang()
-  const { openBooking } = useBooking()
+  const router = useRouter()
+  const pathname = usePathname()
+  const isHome = pathname === '/'
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
 
@@ -37,14 +41,17 @@ export default function Navbar() {
   const go = (id) => (e) => {
     e.preventDefault()
     setOpen(false)
-    const el = document.getElementById(id)
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    if (isHome) {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    } else {
+      router.push(id === 'home' ? '/' : `/#${id}`)
+    }
   }
 
   return (
     <header className={`nav ${scrolled ? 'nav--scrolled' : ''}`}>
       <div className="container nav__inner">
-        <a href="#home" className="brand" onClick={go('home')} aria-label={t('nav.brandSub')}>
+        <a href="/" className="brand" onClick={go('home')} aria-label={t('nav.brandSub')}>
           <img src={LOGO} alt="" className="brand__logo" width="48" height="48" />
           <span className="brand__text">
             <span className="brand__name">Five Paws</span>
@@ -54,24 +61,21 @@ export default function Navbar() {
 
         <nav className="nav__links" aria-label="Primary">
           {LINKS.map((l) => (
-            <a key={l.id} href={`#${l.id}`} onClick={go(l.id)} className="nav__link">
+            <a key={l.id} href={isHome ? `#${l.id}` : `/#${l.id}`} onClick={go(l.id)} className="nav__link">
               {t(l.key)}
             </a>
           ))}
         </nav>
 
         <div className="nav__actions">
-          <a
-            className="btn btn--outline btn--sm nav__shop"
-            href={STORE_URL}
-          >
+          <a className="btn btn--outline btn--sm nav__shop" href={STORE_URL}>
             <ShoppingBag size={18} />
             <span>{t('nav.shop')}</span>
           </a>
-          <button className="btn btn--primary btn--sm nav__book" onClick={() => openBooking()}>
+          <a className="btn btn--primary btn--sm nav__book" href="/book">
             <CalendarHeart size={18} />
             <span>{t('nav.book')}</span>
-          </button>
+          </a>
           <button
             className="nav__toggle"
             onClick={() => setOpen((v) => !v)}
@@ -87,31 +91,21 @@ export default function Navbar() {
       <div className={`drawer ${open ? 'drawer--open' : ''}`} aria-hidden={!open}>
         <nav className="drawer__links" aria-label="Mobile">
           {LINKS.map((l) => (
-            <a key={l.id} href={`#${l.id}`} onClick={go(l.id)} className="drawer__link">
+            <a key={l.id} href={isHome ? `#${l.id}` : `/#${l.id}`} onClick={go(l.id)} className="drawer__link">
               <PawPrint size={16} />
               {t(l.key)}
             </a>
           ))}
         </nav>
         <div className="drawer__actions">
-          <a
-            className="btn btn--outline btn--block"
-            href={STORE_URL}
-            onClick={() => setOpen(false)}
-          >
+          <a className="btn btn--outline btn--block" href={STORE_URL} onClick={() => setOpen(false)}>
             <ShoppingBag size={18} />
             {t('nav.shop')}
           </a>
-          <button
-            className="btn btn--primary btn--block"
-            onClick={() => {
-              setOpen(false)
-              openBooking()
-            }}
-          >
+          <a className="btn btn--primary btn--block" href="/book" onClick={() => setOpen(false)}>
             <CalendarHeart size={18} />
             {t('nav.book')}
-          </button>
+          </a>
         </div>
       </div>
       {open && <button className="drawer__scrim" aria-label={t('booking.close')} onClick={() => setOpen(false)} />}

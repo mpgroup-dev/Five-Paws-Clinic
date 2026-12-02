@@ -78,6 +78,32 @@
   transform: rotate(90deg);
 }
 
+/* ============================ BOOKING PAGE (standalone /book route) ============================ */
+.bk-page {
+  padding: 110px 0 60px;
+  min-height: 70vh;
+  display: flex;
+  justify-content: center;
+}
+.bk-page__panel {
+  width: 100%;
+  max-width: 720px;
+  background: var(--cream-2);
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow, 0 20px 60px rgba(0, 0, 0, 0.12));
+  overflow: hidden;
+}
+@media (max-width: 600px) {
+  .bk-page {
+    padding: 96px 0 40px;
+  }
+  .bk-page__panel {
+    border-radius: var(--r);
+    margin-inline: 12px;
+    width: calc(100% - 24px);
+  }
+}
+
 /* header */
 .bk__header {
   padding: 26px 28px 18px;
