@@ -1,4 +1,4 @@
-import { Star, CalendarHeart, PhoneCall, PawPrint, ShieldCheck, Scissors, Stethoscope } from 'lucide-react'
+import { Star, CalendarHeart, PhoneCall, ShoppingBag, PawPrint, ShieldCheck, Scissors, Stethoscope } from 'lucide-react'
 import { useLang } from '../i18n/LanguageContext.jsx'
 import { CLINIC, HERO_IMG, HERO_IMG_SM } from '../data/site.js'
 
@@ -13,7 +13,8 @@ function Stars({ value = 5, size = 16 }) {
 }
 
 export default function Hero() {
-  const { t } = useLang()
+  const { t, lang } = useLang()
+  const storeUrl = `/${lang}/products`
 
   const miniStats = [
     { icon: Stethoscope, label: t('hero.stat1'), value: t('hero.stat1v') },
@@ -52,6 +53,10 @@ export default function Hero() {
             <a className="btn btn--primary btn--lg" href="/book">
               <CalendarHeart size={20} />
               {t('common.bookNow')}
+            </a>
+            <a className="btn btn--accent btn--lg" href={storeUrl}>
+              <ShoppingBag size={18} />
+              {t('nav.shop')}
             </a>
             <a href="#contact" className="btn btn--ghost btn--lg">
               <PhoneCall size={18} />
