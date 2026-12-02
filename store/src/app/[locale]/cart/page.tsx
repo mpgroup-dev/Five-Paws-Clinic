@@ -28,7 +28,6 @@ export default async function CartPage({ params }: { params: Promise<{ locale: s
     shippingSar: items.length ? DEFAULT_SETTINGS.shipping.flatRateSar : 0,
     vatRatePercent: DEFAULT_SETTINGS.vatRatePercent,
   })
-  const freeShippingLeft = Math.max(DEFAULT_SETTINGS.shipping.freeShippingThresholdSar - subtotal, 0)
 
   if (items.length === 0) {
     return (
@@ -54,11 +53,6 @@ export default async function CartPage({ params }: { params: Promise<{ locale: s
       </div>
 
       <aside className="h-fit space-y-4 rounded-2xl border border-black/5 bg-white p-5">
-        {freeShippingLeft > 0 && (
-          <p className="rounded-lg bg-accent/10 p-2.5 text-xs font-semibold text-accent-dark">
-            {dict.cart.freeShippingNotice.replace("{amount}", freeShippingLeft.toFixed(2))}
-          </p>
-        )}
         <CouponForm locale={locale as "en" | "ar"} dict={dict} />
         <dl className="space-y-2 text-sm">
           <Row label={dict.cart.subtotal} value={subtotal} dict={dict} />

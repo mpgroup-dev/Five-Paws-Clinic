@@ -317,3 +317,183 @@ model StoreSetting {
   value     String // JSON-encoded value
   updatedAt DateTime @updatedAt
 }
+
+// ============================================================
+// Clinic: services, doctors, appointments, admin notifications
+// ============================================================
+
+model ClinicServiceCategory {
+  id        String          @id @default(cuid())
+  nameEn    String
+  nameAr    String
+  sortOrder Int             @default(0)
+  services  ClinicService[]
+  createdAt DateTime        @default(now())
+}
+
+model ClinicService {
+  id               String                @id @default(cuid())
+  nameEn           String
+  nameAr           String
+  descriptionEn    String?
+  descriptionAr    String?
+  categoryId       String?
+  category         ClinicServiceCategory? @relation(fields: [categoryId], references: [id])
+  animalType       AnimalType            @default(UNSPECIFIED)
+  durationMinutes  Int? // used to block out the calendar when booked
+  requiresDoctor   Boolean               @default(true)
+  isActive         Boolean               @default(true)
+  isFeatured       Boolean               @default(false) // shown on the homepage
+  imageUrl         String?
+  sortOrder        Int                   @default(0)
+  variants         ClinicServiceVariant[]
+  doctors          DoctorService[]
+  appointments     Appointment[]
+  createdAt        DateTime              @default(now())
+  updatedAt        DateTime              @updatedAt
+
+  @@index([categoryId])
+}
+
+// A service's priceable option, e.g. "Small Dog", "Male", "Per Tooth".
+// Services with one flat price just get a single variant with label = null.
+model ClinicServiceVariant {
+  id           String        @id @default(cuid())
+  serviceId    String
+  service      ClinicService @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+  labelEn      String?
+  labelAr      String?
+  priceSar     Decimal       @db.Decimal(10, 2)
+  isDefault    Boolean       @default(false)
+  sortOrder    Int           @default(0)
+  appointments Appointment[]
+  createdAt    DateTime      @default(now())
+
+  @@index([serviceId])
+}
+
+model Doctor {
+  id              String                @id @default(cuid())
+  nameEn          String
+  nameAr          String
+  titleEn         String? // e.g. "Professor", "General Practitioner"
+  titleAr         String?
+  specialtyEn     String?
+  specialtyAr     String?
+  bioEn           String?
+  bioAr           String?
+  photoUrl        String?
+  isActive        Boolean               @default(true)
+  services        DoctorService[]
+  workingHours    DoctorWorkingHours[]
+  timeOff         DoctorTimeOff[]
+  appointments    Appointment[]
+  createdAt       DateTime              @default(now())
+  updatedAt       DateTime              @updatedAt
+}
+
+model DoctorService {
+  id        String        @id @default(cuid())
+  doctorId  String
+  doctor    Doctor        @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  serviceId String
+  service   ClinicService @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+
+  @@unique([doctorId, serviceId])
+}
+
+// Recurring weekly availability per doctor. weekday: 0 = Sunday ... 6 = Saturday.
+model DoctorWorkingHours {
+  id        String   @id @default(cuid())
+  doctorId  String
+  doctor    Doctor   @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  weekday   Int
+  startTime String // "09:00"
+  endTime   String // "23:00"
+  isActive  Boolean  @default(true)
+
+  @@index([doctorId])
+}
+
+// One-off blocked dates for a specific doctor (leave, etc). A null doctorId
+// blocks the date for the whole clinic (public holiday).
+model DoctorTimeOff {
+  id       String   @id @default(cuid())
+  doctorId String?
+  doctor   Doctor?  @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  date     DateTime @db.Date
+  reason   String?
+
+  @@index([doctorId])
+}
+
+// Clinic-wide default weekly hours (used when no doctor is assigned to a
+// service, and as the baseline the admin edits in Settings).
+model ClinicWorkingHours {
+  weekday   Int     @id // 0 = Sunday ... 6 = Saturday
+  isClosed  Boolean @default(false)
+  startTime String? // "09:00"
+  endTime   String? // "23:00"
+}
+
+enum AppointmentStatus {
+  PENDING
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+  RESCHEDULED
+}
+
+model Appointment {
+  id              String             @id @default(cuid())
+  appointmentNumber String           @unique // e.g. FPC-100045
+  customerName    String
+  customerPhone   String
+  customerEmail   String?
+  petName         String
+  petType         AnimalType         @default(UNSPECIFIED)
+  petBreed        String?
+  petAge          String?
+  petGender       String?
+  serviceId       String
+  service         ClinicService      @relation(fields: [serviceId], references: [id])
+  variantId       String?
+  variant         ClinicServiceVariant? @relation(fields: [variantId], references: [id])
+  doctorId        String?
+  doctor          Doctor?            @relation(fields: [doctorId], references: [id])
+  scheduledAt     DateTime // combined date + time
+  durationMinutes Int                @default(30)
+  notes           String?
+  status          AppointmentStatus  @default(PENDING)
+  priceSarSnap    Decimal?           @db.Decimal(10, 2)
+  cancelReason    String?
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+
+  @@index([serviceId])
+  @@index([doctorId])
+  @@index([scheduledAt])
+  @@index([status])
+}
+
+enum AdminNotificationType {
+  NEW_APPOINTMENT
+  NEW_ORDER
+  PAYMENT_SUCCESS
+  APPOINTMENT_CANCELLED
+  APPOINTMENT_RESCHEDULED
+}
+
+model AdminNotification {
+  id            String                 @id @default(cuid())
+  type          AdminNotificationType
+  title         String
+  message       String
+  referenceId   String? // Appointment.id or Order.id
+  referenceType String? // "APPOINTMENT" | "ORDER"
+  isRead        Boolean                @default(false)
+  createdAt     DateTime               @default(now())
+
+  @@index([isRead])
+  @@index([createdAt])
+}

@@ -4,6 +4,7 @@ import { getOrCreateCart, calculateTotals } from "@/lib/cart"
 import { guestCheckoutSchema, normalizeSaudiMobile } from "@/lib/validation"
 import { generateOrderNumber, generateTrackingToken } from "@/lib/order"
 import { DEFAULT_SETTINGS } from "@/lib/settings"
+import { createAdminNotification } from "@/lib/notifications"
 
 export async function POST(req: NextRequest) {
   const body = await req.json()
@@ -97,6 +98,14 @@ export async function POST(req: NextRequest) {
     await tx.cartItem.deleteMany({ where: { cartId: cart.id } })
 
     return created
+  })
+
+  await createAdminNotification({
+    type: "NEW_ORDER",
+    title: "New order placed",
+    message: `${order.guestFullName} placed order ${order.orderNumber} — ${Number(order.totalSar).toFixed(2)} SAR`,
+    referenceId: order.id,
+    referenceType: "ORDER",
   })
 
   return NextResponse.json({ orderNumber: order.orderNumber, trackingToken: order.trackingToken })

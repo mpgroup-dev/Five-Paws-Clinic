@@ -13,7 +13,6 @@ export const DEFAULT_SETTINGS = {
   vatRatePercent: 15, // Saudi Arabia's standard VAT rate
   shipping: {
     flatRateSar: 25,
-    freeShippingThresholdSar: 200,
     estimatedDeliveryDays: "2-5",
     coverage: "All regions of Saudi Arabia",
     coverageAr: "جميع مناطق المملكة العربية السعودية",

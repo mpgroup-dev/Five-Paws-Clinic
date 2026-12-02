@@ -205,6 +205,20 @@
 }
 
 /* service step */
+.bk-category-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding-inline-end: 4px;
+}
+.bk-category h4 {
+  margin: 0 0 10px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--ink-2, #555);
+}
 .bk-services {
   display: grid;
   grid-template-columns: 1fr 1fr;

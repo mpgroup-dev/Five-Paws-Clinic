@@ -181,6 +181,9 @@ export const translations = {
       edit: 'Edit',
       demoBanner:
         'This is a demo booking. Your appointment has not been submitted to the clinic. Please contact us via WhatsApp or phone to confirm availability.',
+      liveBanner:
+        'Your appointment request will be sent to the clinic. We may contact you via WhatsApp or phone to confirm.',
+      sar: 'SAR',
       steps: {
         service: 'Service',
         pet: 'Pet',
@@ -192,6 +195,8 @@ export const translations = {
       service: {
         title: 'Which service do you need?',
         sub: 'Select the service you’d like to book.',
+        chooseOption: 'Choose an option',
+        standard: 'Standard',
       },
       pet: {
         title: 'Tell us about your pet',
@@ -220,9 +225,10 @@ export const translations = {
       schedule: {
         title: 'Choose a date & time',
         sub: 'Pick a day and an available time slot.',
+        doctor: 'Choose a Doctor',
         date: 'Appointment Date',
         time: 'Available Time Slots',
-        pickDate: 'Please select a date first.',
+        pickDate: 'Please select a doctor and a date first.',
         noSlots: 'No slots available for this day — please choose another date.',
         booked: 'Booked',
         demoNote: 'Time slots are simulated for this demo and are not linked to the clinic’s real schedule.',
@@ -245,12 +251,13 @@ export const translations = {
       },
       success: {
         title: 'Booking Received!',
-        sub: 'Thank you — your demo appointment request has been saved.',
+        sub: 'Thank you — your appointment request has been sent to the clinic.',
         ref: 'Booking Reference',
         summary: 'Appointment Summary',
         whatsapp: 'Confirm via WhatsApp',
         home: 'Return to Home',
         again: 'Book another',
+        confirmNote: 'The clinic will confirm your appointment shortly. For faster confirmation, message us on WhatsApp.',
       },
       errors: {
         service: 'Please select a service to continue.',
@@ -456,6 +463,8 @@ export const translations = {
       edit: 'تعديل',
       demoBanner:
         'هذا حجز تجريبي. لم يتم إرسال موعدك إلى العيادة. يرجى التواصل معنا عبر واتساب أو الهاتف لتأكيد التوفر.',
+      liveBanner: 'هيتم إرسال طلب حجزك للعيادة. قد نتواصل معك عبر واتساب أو الهاتف للتأكيد.',
+      sar: 'ريال',
       steps: {
         service: 'الخدمة',
         pet: 'الحيوان',
@@ -467,6 +476,8 @@ export const translations = {
       service: {
         title: 'ما الخدمة التي تحتاجها؟',
         sub: 'اختر الخدمة التي ترغب بحجزها.',
+        chooseOption: 'اختر خيارًا',
+        standard: 'قياسي',
       },
       pet: {
         title: 'أخبرنا عن حيوانك',
@@ -495,9 +506,10 @@ export const translations = {
       schedule: {
         title: 'اختر التاريخ والوقت',
         sub: 'اختر يوماً ووقتاً متاحاً.',
+        doctor: 'اختر الطبيب',
         date: 'تاريخ الموعد',
         time: 'الأوقات المتاحة',
-        pickDate: 'يرجى اختيار تاريخ أولاً.',
+        pickDate: 'يرجى اختيار الطبيب والتاريخ أولاً.',
         noSlots: 'لا توجد أوقات متاحة لهذا اليوم — يرجى اختيار تاريخ آخر.',
         booked: 'محجوز',
         demoNote: 'الأوقات محاكاة لهذا العرض التجريبي وغير مرتبطة بجدول العيادة الفعلي.',
@@ -520,12 +532,13 @@ export const translations = {
       },
       success: {
         title: 'تم استلام الحجز!',
-        sub: 'شكراً لك — تم حفظ طلب موعدك التجريبي.',
+        sub: 'شكراً لك — تم إرسال طلب موعدك للعيادة.',
         ref: 'رقم مرجع الحجز',
         summary: 'ملخص الموعد',
         whatsapp: 'التأكيد عبر واتساب',
         home: 'العودة للرئيسية',
         again: 'حجز آخر',
+        confirmNote: 'هتأكد العيادة موعدك قريبًا. للتأكيد الأسرع، راسلنا على واتساب.',
       },
       errors: {
         service: 'يرجى اختيار خدمة للمتابعة.',

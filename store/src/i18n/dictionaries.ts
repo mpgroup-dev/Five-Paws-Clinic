@@ -90,7 +90,6 @@ export const dictionaries = {
       applyCoupon: "Apply",
       couponApplied: "Coupon applied",
       couponInvalid: "Invalid or expired coupon",
-      freeShippingNotice: "Add {amount} more for free shipping!",
     },
     checkout: {
       title: "Checkout",
@@ -229,7 +228,6 @@ export const dictionaries = {
       applyCoupon: "تطبيق",
       couponApplied: "تم تطبيق الكود",
       couponInvalid: "كود الخصم غير صالح أو منتهي",
-      freeShippingNotice: "أضف {amount} ريال أخرى للحصول على شحن مجاني!",
     },
     checkout: {
       title: "إتمام الطلب",

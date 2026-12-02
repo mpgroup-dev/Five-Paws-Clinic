@@ -12,7 +12,6 @@ export default function AdminSettingsPage() {
         <dl className="space-y-2 text-sm">
           <Row label="Coverage" value={s.shipping.coverage} />
           <Row label="Flat rate" value={`${s.shipping.flatRateSar} SAR`} />
-          <Row label="Free shipping over" value={`${s.shipping.freeShippingThresholdSar} SAR`} />
           <Row label="Estimated delivery" value={`${s.shipping.estimatedDeliveryDays} business days`} />
         </dl>
         <p className="mt-3 text-xs text-foreground/50">
