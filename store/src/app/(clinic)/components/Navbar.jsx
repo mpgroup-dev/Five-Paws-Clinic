@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
 import { Menu, X, PawPrint, CalendarHeart, ShoppingBag } from 'lucide-react'
 import { useLang } from '../i18n/LanguageContext.jsx'
-import { LOGO, STORE_URL } from '../data/site.js'
+import { LOGO } from '../data/site.js'
 
 const LINKS = [
   { id: 'home', key: 'nav.home' },
@@ -16,10 +16,13 @@ const LINKS = [
 ]
 
 export default function Navbar() {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const router = useRouter()
   const pathname = usePathname()
   const isHome = pathname === '/'
+  // The store lives under its own /en, /ar prefix — send shoppers to the
+  // version matching the clinic's current language instead of a fixed one.
+  const storeUrl = `/${lang}/products`
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
 
@@ -68,13 +71,13 @@ export default function Navbar() {
         </nav>
 
         <div className="nav__actions">
-          <a className="btn btn--outline btn--sm nav__shop" href={STORE_URL}>
-            <ShoppingBag size={18} />
-            <span>{t('nav.shop')}</span>
-          </a>
           <a className="btn btn--primary btn--sm nav__book" href="/book">
             <CalendarHeart size={18} />
             <span>{t('nav.book')}</span>
+          </a>
+          <a className="btn btn--outline btn--sm nav__shop" href={storeUrl}>
+            <ShoppingBag size={18} />
+            <span>{t('nav.shop')}</span>
           </a>
           <button
             className="nav__toggle"
@@ -98,13 +101,13 @@ export default function Navbar() {
           ))}
         </nav>
         <div className="drawer__actions">
-          <a className="btn btn--outline btn--block" href={STORE_URL} onClick={() => setOpen(false)}>
-            <ShoppingBag size={18} />
-            {t('nav.shop')}
-          </a>
           <a className="btn btn--primary btn--block" href="/book" onClick={() => setOpen(false)}>
             <CalendarHeart size={18} />
             {t('nav.book')}
+          </a>
+          <a className="btn btn--outline btn--block" href={storeUrl} onClick={() => setOpen(false)}>
+            <ShoppingBag size={18} />
+            {t('nav.shop')}
           </a>
         </div>
       </div>

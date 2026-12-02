@@ -66,6 +66,6 @@ export const WHY_IMG = '/images/image9.jpg'
 export const LOGO = '/logo.png'
 export const LOGO_MARK = '/logo-mark.png'
 
-// The Five Paws online store now lives in this same Next.js app, under /en
-// and /ar (see src/app/[locale]/*), so this is just an internal path.
-export const STORE_URL = '/en/products'
+// The store route itself is built per-language where it's linked from (see
+// Navbar.jsx), since it lives under /en or /ar depending on the viewer's
+// current clinic language.

@@ -45,5 +45,9 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next|api|admin|products|.*\\..*).*)"],
+  // Note: "products" is intentionally NOT excluded here — the bare route
+  // "/products" must still run through this middleware so it redirects to
+  // "/en/products" or "/ar/products"; the in-function check above is what
+  // skips the actual static images under "/products/*.jpg".
+  matcher: ["/((?!_next|api|admin|.*\\..*).*)"],
 }
