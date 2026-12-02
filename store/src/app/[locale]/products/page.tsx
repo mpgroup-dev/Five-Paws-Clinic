@@ -1,19 +1,18 @@
 import { getDictionary, isValidLocale } from "@/i18n/getDictionary"
 import { notFound } from "next/navigation"
 import { prisma } from "@/lib/prisma"
-import { Prisma, AnimalType } from "@prisma/client"
+import { Prisma } from "@prisma/client"
 import ProductCard from "@/components/ProductCard"
-import ProductFilters from "@/components/ProductFilters"
+import ProductTopBar from "@/components/ProductTopBar"
+import Pagination from "@/components/Pagination"
+
+const PAGE_SIZE = 24
 
 type SearchParams = {
   q?: string
   category?: string
-  brand?: string
-  animal?: string
-  minPrice?: string
-  maxPrice?: string
-  inStock?: string
   sort?: string
+  page?: string
 }
 
 export default async function ProductsPage({
@@ -40,75 +39,58 @@ export default async function ProductsPage({
   if (sp.category) {
     where.category = { OR: [{ slug: sp.category }, { parent: { slug: sp.category } }] }
   }
-  if (sp.brand) {
-    where.brand = { name: sp.brand }
-  }
-  if (sp.animal && sp.animal in AnimalType) {
-    where.animalType = sp.animal as AnimalType
-  }
-  if (sp.inStock === "1") {
-    where.variants = { some: { stock: { gt: 0 } } }
-  }
-  if (sp.minPrice || sp.maxPrice) {
-    where.variants = {
-      some: {
-        priceSar: {
-          gte: sp.minPrice ? Number(sp.minPrice) : undefined,
-          lte: sp.maxPrice ? Number(sp.maxPrice) : undefined,
-        },
-      },
-    }
-  }
 
-  let orderBy: Prisma.ProductOrderByWithRelationInput = { createdAt: "desc" }
-  if (sp.sort === "price-asc") orderBy = { variants: { _count: "asc" } } // placeholder; real sort below
-  if (sp.sort === "alphabetical") orderBy = { nameEn: "asc" }
-  if (sp.sort === "best-selling") orderBy = { isBestSeller: "desc" }
-
-  const [products, brands, categories] = await Promise.all([
+  const [allMatching, categories] = await Promise.all([
     prisma.product.findMany({
       where,
       include: { variants: true, images: true, brand: true, category: true },
-      orderBy,
-      take: 60,
     }),
-    prisma.brand.findMany({ orderBy: { name: "asc" } }),
     prisma.category.findMany({ where: { parentId: null }, include: { children: true }, orderBy: { sortOrder: "asc" } }),
   ])
 
-  // price sort needs the computed min variant price, done in JS for simplicity
-  let sorted = products
+  // Sorting happens in JS since "price" needs each product's minimum variant
+  // price, which isn't a plain column — simplest to get right at this scale.
+  let sorted = [...allMatching]
   if (sp.sort === "price-asc" || sp.sort === "price-desc") {
-    const withMin = products.map((p) => ({
-      p,
-      min: Math.min(...p.variants.map((v) => Number(v.priceSar))),
-    }))
+    const withMin = sorted.map((p) => ({ p, min: Math.min(...p.variants.map((v) => Number(v.priceSar))) }))
     withMin.sort((a, b) => (sp.sort === "price-asc" ? a.min - b.min : b.min - a.min))
     sorted = withMin.map((x) => x.p)
+  } else if (sp.sort === "alphabetical") {
+    sorted.sort((a, b) => a.nameEn.localeCompare(b.nameEn))
+  } else if (sp.sort === "best-selling") {
+    sorted.sort((a, b) => Number(b.isBestSeller) - Number(a.isBestSeller))
+  } else {
+    sorted.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
   }
+
+  const totalPages = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE))
+  const currentPage = Math.min(Math.max(1, Number(sp.page) || 1), totalPages)
+  const pageItems = sorted.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE)
 
   return (
     <div className="container-page py-8">
       <h1 className="mb-6 text-2xl font-bold text-brand-dark">{dict.nav.shop}</h1>
-      <div className="grid gap-6 md:grid-cols-[260px_1fr]">
-        <ProductFilters locale={locale} dict={dict} brands={brands} categories={categories} searchParams={sp} />
-        <div>
-          <p className="mb-4 text-sm text-foreground/60">
-            {dict.filters.resultsCount.replace("{count}", String(sorted.length))}
-          </p>
-          {sorted.length === 0 ? (
-            <p className="rounded-xl border border-dashed border-black/10 p-10 text-center text-foreground/60">
-              {dict.filters.noResults}
-            </p>
-          ) : (
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-              {sorted.map((p) => (
-                <ProductCard key={p.id} product={p} locale={locale as "en" | "ar"} dict={dict} />
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
+
+      <ProductTopBar locale={locale} dict={dict} categories={categories} searchParams={sp} />
+
+      <p className="mb-4 mt-4 text-sm text-foreground/60">
+        {dict.filters.resultsCount.replace("{count}", String(sorted.length))}
+      </p>
+
+      {pageItems.length === 0 ? (
+        <p className="rounded-xl border border-dashed border-black/10 p-10 text-center text-foreground/60">
+          {dict.filters.noResults}
+        </p>
+      ) : (
+        <>
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+            {pageItems.map((p) => (
+              <ProductCard key={p.id} product={p} locale={locale as "en" | "ar"} dict={dict} />
+            ))}
+          </div>
+          <Pagination currentPage={currentPage} totalPages={totalPages} dict={dict} />
+        </>
+      )}
     </div>
   )
 }

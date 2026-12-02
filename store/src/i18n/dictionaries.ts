@@ -74,6 +74,10 @@ export const dictionaries = {
       sortAlphabetical: "Alphabetical",
       noResults: "No products match your filters.",
       resultsCount: "{count} products",
+      allCategories: "All Categories",
+      previous: "Previous",
+      next: "Next",
+      pageOf: "Page {current} of {total}",
     },
     cart: {
       title: "Shopping Cart",
@@ -212,6 +216,10 @@ export const dictionaries = {
       sortAlphabetical: "أبجديًا",
       noResults: "لا توجد منتجات مطابقة للفلاتر المحددة.",
       resultsCount: "{count} منتج",
+      allCategories: "كل الفئات",
+      previous: "السابق",
+      next: "التالي",
+      pageOf: "صفحة {current} من {total}",
     },
     cart: {
       title: "سلة التسوق",
