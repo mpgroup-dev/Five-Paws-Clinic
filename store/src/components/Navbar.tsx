@@ -20,17 +20,17 @@ export default function Navbar({ locale, cartCount = 0 }: { locale: Locale; cart
 
   return (
     <header className="sticky top-0 z-40 border-b border-black/5 bg-white/90 backdrop-blur">
-      <div className="container-page flex h-16 items-center gap-4">
+      <div className="container-page flex h-16 items-center gap-2 sm:gap-4">
         <a
           href={CLINIC_URL}
-          className="hidden items-center gap-1.5 rounded-full border border-black/10 px-3 py-1.5 text-xs font-semibold text-foreground/70 hover:border-brand hover:text-brand-dark sm:flex shrink-0"
+          className="flex items-center gap-1.5 rounded-full border border-black/10 px-3 py-1.5 text-xs font-semibold text-foreground/70 hover:border-brand hover:text-brand-dark shrink-0"
         >
           <Home size={14} />
-          {dict.nav.clinicHome}
+          {dict.nav.home}
         </a>
-        <Link href={`/${locale}`} className="flex items-center gap-2 shrink-0">
+        <a href={CLINIC_URL} className="flex items-center gap-2 shrink-0">
           <span className="text-xl font-bold text-brand-dark">Five Paws</span>
-        </Link>
+        </a>
 
         <form
           action={`/${locale}/products`}

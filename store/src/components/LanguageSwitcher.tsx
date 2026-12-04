@@ -21,7 +21,7 @@ export default function LanguageSwitcher({ locale, label }: { locale: Locale; la
       aria-label={label}
     >
       <Globe size={16} />
-      <span>{other === "ar" ? "العربية" : "English"}</span>
+      <span className="hidden sm:inline">{other === "ar" ? "العربية" : "English"}</span>
     </button>
   )
 }
