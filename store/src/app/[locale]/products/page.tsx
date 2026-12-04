@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma"
 import { Prisma } from "@prisma/client"
 import ProductCard from "@/components/ProductCard"
 import ProductTopBar from "@/components/ProductTopBar"
+import CategorySidebar from "@/components/CategorySidebar"
 import Pagination from "@/components/Pagination"
 
 const PAGE_SIZE = 24
@@ -71,26 +72,32 @@ export default async function ProductsPage({
     <div className="container-page py-8">
       <h1 className="mb-6 text-2xl font-bold text-brand-dark">{dict.nav.shop}</h1>
 
-      <ProductTopBar locale={locale} dict={dict} categories={categories} searchParams={sp} />
+      <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
+        <CategorySidebar locale={locale} dict={dict} categories={categories} />
 
-      <p className="mb-4 mt-4 text-sm text-foreground/60">
-        {dict.filters.resultsCount.replace("{count}", String(sorted.length))}
-      </p>
+        <div className="min-w-0 flex-1">
+          <ProductTopBar locale={locale} dict={dict} searchParams={sp} />
 
-      {pageItems.length === 0 ? (
-        <p className="rounded-xl border border-dashed border-black/10 p-10 text-center text-foreground/60">
-          {dict.filters.noResults}
-        </p>
-      ) : (
-        <>
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-            {pageItems.map((p) => (
-              <ProductCard key={p.id} product={p} locale={locale as "en" | "ar"} dict={dict} />
-            ))}
-          </div>
-          <Pagination currentPage={currentPage} totalPages={totalPages} dict={dict} />
-        </>
-      )}
+          <p className="mb-4 mt-4 text-sm text-foreground/60">
+            {dict.filters.resultsCount.replace("{count}", String(sorted.length))}
+          </p>
+
+          {pageItems.length === 0 ? (
+            <p className="rounded-xl border border-dashed border-black/10 p-10 text-center text-foreground/60">
+              {dict.filters.noResults}
+            </p>
+          ) : (
+            <>
+              <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-4">
+                {pageItems.map((p) => (
+                  <ProductCard key={p.id} product={p} locale={locale as "en" | "ar"} dict={dict} />
+                ))}
+              </div>
+              <Pagination currentPage={currentPage} totalPages={totalPages} dict={dict} />
+            </>
+          )}
+        </div>
+      </div>
     </div>
   )
 }
