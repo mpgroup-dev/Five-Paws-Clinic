@@ -9,6 +9,17 @@ import { getDictionary } from "@/i18n/getDictionary"
 type Child = { id: string; slug: string; nameEn: string; nameAr: string }
 type Category = Child & { children: Child[] }
 
+// Friendly icon per top-level category (matches the storefront reference).
+const CAT_ICON: Record<string, string> = {
+  cats: "🐱",
+  dogs: "🐶",
+  birds: "🦜",
+  "fish-aquatic": "🐠",
+  "healthcare-grooming": "🧴",
+  "toys-accessories": "🧸",
+  "cat-litter": "🐾",
+}
+
 export default function CategorySidebar({
   locale,
   dict,
@@ -73,7 +84,8 @@ export default function CategorySidebar({
                 parentActive ? "bg-brand text-white" : "hover:bg-brand-tint/50"
               }`}
             >
-              <button onClick={() => go(c.slug)} className="flex-1 text-start">
+              <button onClick={() => go(c.slug)} className="flex flex-1 items-center gap-2 text-start">
+                <span aria-hidden className="text-base leading-none">{CAT_ICON[c.slug] ?? "🐾"}</span>
                 {label(c)}
               </button>
               {c.children.length > 0 && (
