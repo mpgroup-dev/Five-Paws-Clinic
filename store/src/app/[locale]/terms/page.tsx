@@ -18,7 +18,6 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
           <p>الدفع الإلكتروني مطلوب لإتمام أي طلب؛ لا نوفر خيار الدفع عند الاستلام.</p>
           <h2>التوفر</h2>
           <p>قد تتغير كمية المخزون المتاحة؛ في حال نفاد منتج بعد الطلب سيتم التواصل معك لاسترجاع المبلغ أو استبداله.</p>
-          <p className="text-xs text-foreground/50">[نص تجريبي قابل للمراجعة القانونية قبل الإطلاق الرسمي]</p>
         </>
       ) : (
         <>
@@ -29,7 +28,6 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
           <p>Online payment is required to complete any order; Cash on Delivery is not offered.</p>
           <h2>Availability</h2>
           <p>Stock levels may change. If an item becomes unavailable after your order, we will contact you to offer a refund or replacement.</p>
-          <p className="text-xs text-foreground/50">[Draft content — pending legal review before go-live.]</p>
         </>
       )}
     </LegalPage>

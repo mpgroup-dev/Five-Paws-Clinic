@@ -32,9 +32,6 @@ export default async function PrivacyPolicyPage({ params }: { params: Promise<{ 
           </p>
           <h2>حقوقك</h2>
           <p>يمكنك طلب الاطلاع على بياناتك أو تعديلها أو حذفها بالتواصل معنا عبر صفحة التواصل.</p>
-          <p className="text-xs text-foreground/50">
-            [نص تجريبي قابل للمراجعة القانونية قبل الإطلاق الرسمي]
-          </p>
         </>
       ) : (
         <>
@@ -57,7 +54,6 @@ export default async function PrivacyPolicyPage({ params }: { params: Promise<{ 
           <p>We never store your card details on our servers; payments are processed through an encrypted, certified payment gateway.</p>
           <h2>Your Rights</h2>
           <p>You may request to view, correct, or delete your data at any time via our Contact page.</p>
-          <p className="text-xs text-foreground/50">[Draft content — pending legal review before go-live.]</p>
         </>
       )}
     </LegalPage>

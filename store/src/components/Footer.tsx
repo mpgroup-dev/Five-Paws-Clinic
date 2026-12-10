@@ -2,6 +2,7 @@ import Link from "next/link"
 import { Facebook, Instagram, MessageCircle } from "lucide-react"
 import type { Locale } from "@/i18n/dictionaries"
 import { getDictionary } from "@/i18n/getDictionary"
+import { COMPANY } from "@/lib/company"
 
 export default function Footer({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale)
@@ -54,8 +55,16 @@ export default function Footer({ locale }: { locale: Locale }) {
         </div>
       </div>
 
-      <div className="border-t border-black/5 py-4 text-center text-xs text-foreground/60">
-        © {year} Five Paws. {dict.footer.rights}
+      <div className="border-t border-black/5 py-4 text-center text-xs leading-relaxed text-foreground/60">
+        <p>
+          {locale === "ar"
+            ? `${COMPANY.legalNameAr} — ${COMPANY.entityTypeAr} | س.ت: ${COMPANY.crNumber} | الرقم الضريبي: ${COMPANY.vatNumber}`
+            : `${COMPANY.legalNameEn} — ${COMPANY.entityTypeEn} | CR: ${COMPANY.crNumber} | VAT No: ${COMPANY.vatNumber}`}
+        </p>
+        <p>{locale === "ar" ? COMPANY.addressAr : COMPANY.addressEn}</p>
+        <p className="mt-1">
+          © {year} Five Paws. {dict.footer.rights}
+        </p>
       </div>
     </footer>
   )

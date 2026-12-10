@@ -16,7 +16,6 @@ export default async function ReturnsPolicyPage({ params }: { params: Promise<{ 
           <p>يجب أن يكون المنتج غير مستخدم وفي عبوته الأصلية. لأسباب صحية، قد لا تُقبل إرجاع بعض المنتجات المفتوحة (مثل الأطعمة المعلبة المفتوحة).</p>
           <h2>استرجاع المبلغ</h2>
           <p>بعد الموافقة على الإرجاع، يتم استرجاع المبلغ إلى وسيلة الدفع نفسها المستخدمة في الطلب خلال مدة معقولة.</p>
-          <p className="text-xs text-foreground/50">[نص تجريبي قابل للمراجعة القانونية قبل الإطلاق الرسمي]</p>
         </>
       ) : (
         <>
@@ -25,7 +24,6 @@ export default async function ReturnsPolicyPage({ params }: { params: Promise<{ 
           <p>Items must be unused and in their original packaging. For hygiene reasons, some opened products (e.g. opened canned food) may not be eligible for return.</p>
           <h2>Refunds</h2>
           <p>Once a return is approved, the refund is issued to the original payment method within a reasonable timeframe.</p>
-          <p className="text-xs text-foreground/50">[Draft content — pending legal review before go-live.]</p>
         </>
       )}
     </LegalPage>
