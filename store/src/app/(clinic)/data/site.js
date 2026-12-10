@@ -1,9 +1,9 @@
 // Real clinic information (provided by the client).
 export const CLINIC = {
   name: 'Five Paws Clinic',
-  phoneDisplay: '+996 579 775 665',
-  phoneRaw: '+996579775665',
-  whatsapp: 'https://wa.me/996579775665',
+  phoneDisplay: '+966 579 775 665',
+  phoneRaw: '+966579775665',
+  whatsapp: 'https://wa.me/966579775665',
   location: 'Dammam, Saudi Arabia',
   maps: 'https://maps.app.goo.gl/uV2oCoDVGCctsU5W9?g_st=atm',
   facebook: 'https://www.facebook.com/share/1HujbEixfa/',

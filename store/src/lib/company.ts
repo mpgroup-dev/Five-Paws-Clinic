@@ -14,7 +14,7 @@ export const COMPANY = {
   vatNumber: "314079100800003",
   addressAr: "حي أحد، الدمام 32264، المملكة العربية السعودية",
   addressEn: "Uhud District, Dammam 32264, Saudi Arabia",
-  phone: null as string | null,
-  whatsapp: null as string | null, // full link, e.g. https://wa.me/9665XXXXXXXX
+  phone: "+966 579 775 665" as string | null,
+  whatsapp: "https://wa.me/966579775665" as string | null,
   email: null as string | null,
 }
