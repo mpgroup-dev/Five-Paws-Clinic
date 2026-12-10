@@ -72,7 +72,7 @@ export default async function ProductsPage({
     <div className="container-page py-8">
       <h1 className="mb-6 text-2xl font-bold text-brand-dark">{dict.nav.shop}</h1>
 
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
+      <div className="flex items-start gap-3 sm:gap-6">
         <CategorySidebar locale={locale} dict={dict} categories={categories} />
 
         <div className="min-w-0 flex-1">
@@ -88,7 +88,7 @@ export default async function ProductsPage({
             </p>
           ) : (
             <>
-              <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-4">
+              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4 xl:grid-cols-4">
                 {pageItems.map((p) => (
                   <ProductCard key={p.id} product={p} locale={locale as "en" | "ar"} dict={dict} />
                 ))}
